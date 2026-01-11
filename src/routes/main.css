@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@700;900&display=swap');
+
+:root {
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-yellow: #faff00;
+    --color-blue: #0066ff;
+    --color-red: #ff0033;
+    --color-pink: #ff00ff;
+    --color-green: #ccff00;
+    /* Electric Lime */
+    --color-orange: #ff6600;
+    --color-cyan: #00ffff;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+    --section-padding: clamp(100px, 15vh, 200px);
+    --angle-height: 10vw;
+    /* Absolute angle height for robust interlocking */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-main);
+    line-height: 1.2;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Typography - Fluid */
+h1 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    font-size: clamp(3rem, 12vw, 12rem);
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    font-size: clamp(2rem, 8vw, 8rem);
+}
+
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+p {
+    font-weight: 400;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+/* Layout */
+section {
+    position: relative;
+    min-height: 100vh;
+    padding: var(--section-padding) 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1600px;
+    /* Optimized for ultra-wide */
+    width: 100%;
+    margin: 0 auto;
+    z-index: 10;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Geometric Background Elements */
+.geo-shape {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: clamp(50px, 10vw, 150px) solid transparent;
+    border-right: clamp(50px, 10vw, 150px) solid transparent;
+    border-bottom: clamp(86px, 17vw, 260px) solid currentColor;
+}
+
+.square {
+    width: clamp(100px, 20vw, 250px);
+    height: clamp(100px, 20vw, 250px);
+    background-color: currentColor;
+    transform: rotate(45deg);
+}
+
+.rectangle {
+    width: clamp(150px, 30vw, 400px);
+    height: clamp(40px, 8vw, 100px);
+    background-color: currentColor;
+    transform: rotate(-15deg);
+}
+
+/* Hero Section */
+#hero {
+    background-color: var(--color-black);
+    z-index: 20;
+}
+
+#hero h1 {
+    line-height: 0.8;
+    color: var(--color-yellow);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px var(--color-orange), 0 0 40px var(--color-red);
+    animation: thermal-text-pulse 2s ease-in-out infinite;
+}
+
+@keyframes thermal-text-pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px var(--color-orange), 0 0 40px var(--color-red);
+    }
+
+    50% {
+        text-shadow: 0 0 40px var(--color-yellow), 0 0 80px var(--color-orange);
+    }
+}
+
+#hero p {
+    font-size: clamp(1.2rem, 4vw, 3rem);
+    max-width: 900px;
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+/* Section Transitions (Robust Zigzag with calc) */
+#mission {
+    background-color: var(--color-cyan);
+    color: var(--color-black);
+    clip-path: polygon(0 var(--angle-height), 100% 0, 100% calc(100% - var(--angle-height)), 0 100%);
+    margin-top: calc(var(--angle-height) * -1);
+    z-index: 19;
+}
+
+#what-i-do {
+    background-color: var(--color-yellow);
+    color: var(--color-black);
+    clip-path: polygon(0 0, 100% var(--angle-height), 100% 100%, 0 calc(100% - var(--angle-height)));
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    z-index: 18;
+}
+
+#specs {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+    clip-path: polygon(0 var(--angle-height), 100% 0, 100% calc(100% - var(--angle-height)), 0 100%);
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    z-index: 17;
+}
+
+#the-forge {
+    background-color: var(--color-pink);
+    color: var(--color-black);
+    clip-path: polygon(0 0, 100% var(--angle-height), 100% 100%, 0 calc(100% - var(--angle-height)));
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    z-index: 16;
+}
+
+#arsenal {
+    background-color: var(--color-green);
+    color: var(--color-black);
+    clip-path: polygon(0 var(--angle-height), 100% 0, 100% calc(100% - var(--angle-height)), 0 100%);
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    z-index: 15;
+}
+
+#proof {
+    background-color: var(--color-red);
+    color: var(--color-white);
+    clip-path: polygon(0 0, 100% var(--angle-height), 100% 100%, 0 calc(100% - var(--angle-height)));
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    text-align: center;
+    z-index: 14;
+}
+
+#proof h2 {
+    max-width: 1000px;
+    margin: 0 auto;
+    line-height: 1;
+}
+
+#certificates {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+    clip-path: polygon(0 var(--angle-height), 100% 0, 100% calc(100% - var(--angle-height)), 0 100%);
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    z-index: 13;
+}
+
+#contact {
+    background-color: var(--color-orange);
+    color: var(--color-white);
+    clip-path: polygon(0 0, 100% var(--angle-height), 100% 100%, 0 100%);
+    margin-top: calc(var(--angle-height) * -1);
+    padding-top: calc(var(--angle-height) + 100px);
+    z-index: 12;
+}
+
+.section-title {
+    border-bottom: clamp(6px, 1vw, 12px) solid currentColor;
+    display: inline-block;
+    margin-bottom: clamp(2rem, 5vh, 4rem);
+}
+
+#contact h2 {
+    line-height: 0.9;
+    margin-bottom: 2rem;
+}
+
+.cta-email {
+    font-size: clamp(1.2rem, 5vw, 4rem);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    color: inherit;
+}
+
+.cta-email:hover {
+    color: var(--color-yellow);
+}
+
+
+/* Grid Styles */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(250px, 30vw, 400px), 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.item {
+    border: clamp(4px, 0.8vw, 8px) solid currentColor;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.item:hover {
+    transform: translate(-10px, -10px);
+    box-shadow: 10px 10px 0 currentColor;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Bottom Navbar */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--color-black);
+    border-top: clamp(4px, 0.8vw, 8px) solid var(--color-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(0.8rem, 2vh, 1.5rem) 5%;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    gap: clamp(0.5rem, 1.5vw, 2rem);
+}
+
+.nav-links a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(0.7rem, 1.2vw, 1.1rem);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-yellow);
+}
+
+.copyright {
+    font-weight: 700;
+    font-size: clamp(0.6rem, 1vw, 1rem);
+}
+
+/* Media Queries for Specific Devices */
+
+/* Tablets & iPads */
+@media (max-width: 1024px) {
+    :root {
+        --angle-height: 5vw;
+        /* Smaller angles for smaller screens */
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+/* Mobile & Smart Displays (Echo Show) */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 5%;
+    }
+
+    #mission,
+    #what-i-do,
+    #specs,
+    #the-forge,
+    #arsenal,
+    #proof,
+    #certificates,
+    #contact {
+        clip-path: polygon(0 20px, 100% 0, 100% calc(100% - 20px), 0 100%);
+        margin-top: -20px;
+        padding-top: 80px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .geo-shape {
+        display: none;
+    }
+
+    .item:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .container {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Large Desktops */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1800px;
+    }
+}
+
+/* Short Displays (Echo Show 5, some phones) */
+@media (max-height: 500px) {
+    section {
+        min-height: 120vh;
+        /* Allow scrolling on very short screens */
+    }
+}
